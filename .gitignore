@@ -1,0 +1,18 @@
+# Android SDK dan Emulator
+android-sdk/
+cmdline-tools/
+emulator/
+platform-tools/
+system-images/
+build-tools/
+
+# File build
+build/
+.gradle/
+.dart_tool/
+
+# Konfigurasi lokal
+local.properties
+
+# Cache
+*.log
