@@ -20,6 +20,31 @@ class SkkwColors {
   static const riskTinggi = Color(0xFFC2410C);
   static const riskKritis = Color(0xFF8E1B12);
 
+  // Peta Kerawanan: hijau rendah, kuning sedang, oranye tinggi, merah sangat tinggi, abu-abu belum ada data
+  static const kerawananRendah = Color(0xFF2F9E5C);
+  static const kerawananSedang = Color(0xFFEAB308);
+  static const kerawananTinggi = Color(0xFFEA580C);
+  static const kerawananSangatTinggi = Color(0xFFB91C1C);
+  static const kerawananKosong = Color(0xFF9AA5B1);
+
+  /// [kategori]: rendah | sedang | tinggi | sangat_tinggi dari backend; null = data belum tersedia.
+  static Color kerawananColor(String? kategori) => switch (kategori) {
+        'rendah' => kerawananRendah,
+        'sedang' => kerawananSedang,
+        'tinggi' => kerawananTinggi,
+        'sangat_tinggi' => kerawananSangatTinggi,
+        _ => kerawananKosong,
+      };
+
+  /// (latar pill, teks pill) untuk kategori kerawanan
+  static (Color, Color) kerawananPill(String? kategori) => switch (kategori) {
+        'rendah' => (const Color(0xFFDDF3E6), const Color(0xFF14532D)),
+        'sedang' => (const Color(0xFFFEF6C7), const Color(0xFF713F12)),
+        'tinggi' => (const Color(0xFFFFE6D5), const Color(0xFF9A3412)),
+        'sangat_tinggi' => (const Color(0xFFFDE7E5), const Color(0xFF8E1B12)),
+        _ => (const Color(0xFFE9EDF1), const Color(0xFF3F4B5A)),
+      };
+
   static Color riskColor(int score) {
     if (score >= 85) return riskKritis;
     if (score >= 65) return riskTinggi;
